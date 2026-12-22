@@ -70,15 +70,17 @@ def compose(left: list, right: list, city_a: str = "", city_b: str = "") -> byte
             paper.paste(photo, (BORDER + side * HALF[0], y))
 
     base = h - FOOTER // 2 - 8
-    cities = "  ×  ".join(c.upper() for c in (city_a, city_b) if c)
+    cities = "  +  ".join(c.upper() for c in (city_a, city_b) if c)
     date = datetime.now().strftime("%d.%m.%Y")
     date_font = _font(30)
     room = w - BORDER * 2 - draw.textlength(date, font=date_font) - 40
     size = 40
     while size > 16 and draw.textlength(cities, font=_font(size)) > room:
         size -= 2
-    draw.text((BORDER, base), cities, font=_font(size), fill=INK, anchor="lm")
-    draw.text((w - BORDER, base), date, font=date_font, fill=INK, anchor="rm")
+    # Font cadangan (server tanpa Arial/DejaVu) tipis, jadi ditebelin.
+    stroke = 0 if "Bold" in date_font.getname()[1] else 1
+    draw.text((BORDER, base), cities, font=_font(size), fill=INK, anchor="lm", stroke_width=stroke)
+    draw.text((w - BORDER, base), date, font=date_font, fill=INK, anchor="rm", stroke_width=stroke)
 
     mask = _paper_mask(w, h)
     canvas = Image.new("RGB", (w + MARGIN * 2, h + MARGIN * 2), BACKDROP)

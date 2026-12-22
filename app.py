@@ -21,6 +21,7 @@ LEAD = 5            # detik dari tombol start ke foto pertama
 INTERVAL = 4        # detik antar foto
 ONLINE_FOR = 6      # dianggap offline kalau nggak ada kabar selama ini
 KEEP_FOR = 3 * 24 * 3600   # foto dihapus setelah 3 hari
+MAX_ROOMS = 200     # biar disk server nggak dipenuhin orang iseng
 
 app = Flask(__name__, static_folder=str(STATIC))
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
@@ -99,6 +100,8 @@ def page(room=None):
 def create_room():
     with lock:
         cleanup()
+        if ROOMS.exists() and sum(1 for _ in ROOMS.iterdir()) >= MAX_ROOMS:
+            return jsonify(error="Booth lagi penuh, coba lagi nanti."), 503
         room = "".join(secrets.choice("abcdefghijkmnpqrstuvwxyz23456789") for _ in range(10))
         path = ROOMS / room
         path.mkdir(parents=True)

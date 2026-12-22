@@ -1,0 +1,8 @@
+# Foto orang, jangan pernah ikut ke-upload
+rooms/
+# Lagu berhak cipta
+static/*.mp3
+__pycache__/
+.venv/
+*.log
+.claude/
